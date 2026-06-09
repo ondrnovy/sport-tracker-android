@@ -1,0 +1,19 @@
+*.iml
+.gradle/
+.idea/
+.DS_Store
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+
+# Firebase – keep credentials out of version control
+google-services.json
+
+# Local working notes / presentation material (not part of the deliverable)
+/docs
+CLAUDE.md
+
+# Assignment brief
+*.pdf
