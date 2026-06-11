@@ -177,6 +177,7 @@ private fun DurationField(
                 value = hours,
                 onValueChange = onHoursChange,
                 label = { Text("Hours") },
+                placeholder = { Text("0–23") },
                 singleLine = true,
                 isError = error != null,
                 keyboardOptions = KeyboardOptions(
@@ -189,6 +190,7 @@ private fun DurationField(
                 value = minutes,
                 onValueChange = onMinutesChange,
                 label = { Text("Minutes") },
+                placeholder = { Text("0–59") },
                 singleLine = true,
                 isError = error != null,
                 keyboardOptions = KeyboardOptions(

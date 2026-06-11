@@ -30,10 +30,10 @@ class AddPerformanceViewModel @Inject constructor(
                 setState { copy(place = event.value, errors = errors.copy(place = null)) }
 
             is AddPerformanceEvent.HoursChanged ->
-                setState { copy(hours = event.value.digitsOnly(), errors = errors.copy(duration = null)) }
+                setState { copy(hours = boundDurationField(event.value, MAX_HOURS), errors = errors.copy(duration = null)) }
 
             is AddPerformanceEvent.MinutesChanged ->
-                setState { copy(minutes = event.value.digitsOnly(), errors = errors.copy(duration = null)) }
+                setState { copy(minutes = boundDurationField(event.value, MAX_MINUTES), errors = errors.copy(duration = null)) }
 
             is AddPerformanceEvent.StorageTypeChanged ->
                 setState { copy(storageType = event.value) }
@@ -69,10 +69,23 @@ class AddPerformanceViewModel @Inject constructor(
     }
 }
 
+private const val MAX_HOURS = 23
+private const val MAX_MINUTES = 59
+
 private fun AddPerformanceState.toDuration(): Duration =
     (hours.toLongOrNull() ?: 0L).hours + (minutes.toLongOrNull() ?: 0L).minutes
 
-private fun String.digitsOnly(): String = filter { it.isDigit() }.take(4)
+/**
+ * Keeps a duration sub-field within a valid range as the user types, so an invalid value
+ * (e.g. 75 minutes) can never reach the state. Non-digits are dropped, an empty field is
+ * preserved so it can be cleared, and anything above [max] is clamped down to it.
+ */
+internal fun boundDurationField(input: String, max: Int): String {
+    val digits = input.filter { it.isDigit() }
+    if (digits.isEmpty()) return ""
+    val value = digits.toLongOrNull() ?: return ""
+    return value.coerceIn(0, max.toLong()).toString()
+}
 
 private fun Throwable.userMessage(): String =
     message ?: "Couldn't save the performance. Please try again."
