@@ -177,7 +177,12 @@ private fun DurationField(
                 value = hours,
                 onValueChange = onHoursChange,
                 label = { Text("Hours") },
-                placeholder = { Text("0–23") },
+                placeholder = {
+                    Text(
+                        text = "0–23",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                    )
+                },
                 singleLine = true,
                 isError = error != null,
                 keyboardOptions = KeyboardOptions(
@@ -190,7 +195,12 @@ private fun DurationField(
                 value = minutes,
                 onValueChange = onMinutesChange,
                 label = { Text("Minutes") },
-                placeholder = { Text("0–59") },
+                placeholder = {
+                    Text(
+                        text = "0–59",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                    )
+                },
                 singleLine = true,
                 isError = error != null,
                 keyboardOptions = KeyboardOptions(
