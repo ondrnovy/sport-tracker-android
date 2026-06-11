@@ -1,5 +1,6 @@
 package com.ondrnovy.sporttracker.feature.list
 
+import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,6 +33,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -76,9 +78,26 @@ fun ActivityListScreen(
     onEvent: (ActivityListEvent) -> Unit,
     onAddActivity: () -> Unit,
 ) {
+    // In landscape, vertical space is scarce, so the filter chips move up into the app
+    // bar's actions slot (title left, filters right on one row) instead of taking their
+    // own row below it.
+    val isLandscape =
+        LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+
     Scaffold(
         topBar = {
-            TopAppBar(title = { Text("Sport Tracker") })
+            TopAppBar(
+                title = { Text("Sport Tracker") },
+                actions = {
+                    if (isLandscape) {
+                        FilterChips(
+                            selected = state.filter,
+                            onSelect = { onEvent(ActivityListEvent.FilterSelected(it)) },
+                            modifier = Modifier.padding(end = 8.dp),
+                        )
+                    }
+                },
+            )
         },
         floatingActionButton = {
             ExtendedFloatingActionButton(
@@ -94,10 +113,12 @@ fun ActivityListScreen(
                 .padding(padding)
                 .fillMaxSize(),
         ) {
-            FilterRow(
-                selected = state.filter,
-                onSelect = { onEvent(ActivityListEvent.FilterSelected(it)) },
-            )
+            if (!isLandscape) {
+                FilterRow(
+                    selected = state.filter,
+                    onSelect = { onEvent(ActivityListEvent.FilterSelected(it)) },
+                )
+            }
 
             if (!state.isRemoteAvailable) {
                 RemoteUnavailableBanner()
@@ -117,18 +138,33 @@ fun ActivityListScreen(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+/** Portrait: chips on their own row below the app bar. */
 @Composable
 private fun FilterRow(
     selected: StorageFilter,
     onSelect: (StorageFilter) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Row(
+    FilterChips(
+        selected = selected,
+        onSelect = onSelect,
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp),
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun FilterChips(
+    selected: StorageFilter,
+    onSelect: (StorageFilter) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(
+        modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         StorageFilter.entries.forEach { filter ->
             FilterChip(
@@ -239,7 +275,8 @@ private val StorageFilter.displayName: String
         StorageFilter.REMOTE -> "Remote"
     }
 
-@Preview(showBackground = true)
+@Preview(name = "Portrait", showBackground = true)
+@Preview(name = "Landscape", showBackground = true, widthDp = 720, heightDp = 360)
 @Composable
 private fun ActivityListPreview() {
     SportTrackerTheme {
