@@ -2,7 +2,7 @@ package com.ondrnovy.sporttracker.di
 
 import android.content.Context
 import androidx.room.Room
-import com.ondrnovy.sporttracker.data.local.PerformanceDao
+import com.ondrnovy.sporttracker.data.local.ActivityDao
 import com.ondrnovy.sporttracker.data.local.SportTrackerDatabase
 import dagger.Module
 import dagger.Provides
@@ -25,6 +25,6 @@ object DatabaseModule {
         ).build()
 
     @Provides
-    fun providePerformanceDao(database: SportTrackerDatabase): PerformanceDao =
-        database.performanceDao()
+    fun provideActivityDao(database: SportTrackerDatabase): ActivityDao =
+        database.activityDao()
 }

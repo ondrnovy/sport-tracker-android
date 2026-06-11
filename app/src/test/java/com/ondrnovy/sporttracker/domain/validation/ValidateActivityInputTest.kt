@@ -7,9 +7,9 @@ import org.junit.Test
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
 
-class ValidatePerformanceInputTest {
+class ValidateActivityInputTest {
 
-    private val validate = ValidatePerformanceInput()
+    private val validate = ValidateActivityInput()
 
     @Test
     fun `valid input has no errors`() {

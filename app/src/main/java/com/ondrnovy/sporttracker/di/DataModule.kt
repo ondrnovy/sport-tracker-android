@@ -1,11 +1,11 @@
 package com.ondrnovy.sporttracker.di
 
-import com.ondrnovy.sporttracker.data.local.LocalPerformanceDataSource
-import com.ondrnovy.sporttracker.data.local.RoomPerformanceDataSource
-import com.ondrnovy.sporttracker.data.remote.FirestorePerformanceDataSource
-import com.ondrnovy.sporttracker.data.remote.RemotePerformanceDataSource
-import com.ondrnovy.sporttracker.data.repository.PerformanceRepositoryImpl
-import com.ondrnovy.sporttracker.domain.repository.PerformanceRepository
+import com.ondrnovy.sporttracker.data.local.LocalActivityDataSource
+import com.ondrnovy.sporttracker.data.local.RoomActivityDataSource
+import com.ondrnovy.sporttracker.data.remote.FirestoreActivityDataSource
+import com.ondrnovy.sporttracker.data.remote.RemoteActivityDataSource
+import com.ondrnovy.sporttracker.data.repository.ActivityRepositoryImpl
+import com.ondrnovy.sporttracker.domain.repository.ActivityRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -19,18 +19,18 @@ abstract class DataModule {
     @Binds
     @Singleton
     abstract fun bindLocalDataSource(
-        impl: RoomPerformanceDataSource,
-    ): LocalPerformanceDataSource
+        impl: RoomActivityDataSource,
+    ): LocalActivityDataSource
 
     @Binds
     @Singleton
     abstract fun bindRemoteDataSource(
-        impl: FirestorePerformanceDataSource,
-    ): RemotePerformanceDataSource
+        impl: FirestoreActivityDataSource,
+    ): RemoteActivityDataSource
 
     @Binds
     @Singleton
-    abstract fun bindPerformanceRepository(
-        impl: PerformanceRepositoryImpl,
-    ): PerformanceRepository
+    abstract fun bindActivityRepository(
+        impl: ActivityRepositoryImpl,
+    ): ActivityRepository
 }

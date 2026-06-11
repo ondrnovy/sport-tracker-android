@@ -4,7 +4,7 @@ package com.ondrnovy.sporttracker.data.remote.dto
  * Firestore document shape. All properties carry defaults so Firestore can instantiate
  * the class through its no-arg constructor when deserialising snapshots.
  */
-data class PerformanceDto(
+data class ActivityDto(
     val id: String = "",
     val name: String = "",
     val place: String = "",

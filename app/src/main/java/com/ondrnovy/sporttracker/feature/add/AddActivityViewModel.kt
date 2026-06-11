@@ -1,10 +1,10 @@
 package com.ondrnovy.sporttracker.feature.add
 
 import com.ondrnovy.sporttracker.core.mvi.MviViewModel
-import com.ondrnovy.sporttracker.domain.model.Performance
-import com.ondrnovy.sporttracker.domain.usecase.AddPerformanceUseCase
+import com.ondrnovy.sporttracker.domain.model.Activity
+import com.ondrnovy.sporttracker.domain.usecase.AddActivityUseCase
 import com.ondrnovy.sporttracker.domain.usecase.IsRemoteAvailableUseCase
-import com.ondrnovy.sporttracker.domain.validation.ValidatePerformanceInput
+import com.ondrnovy.sporttracker.domain.validation.ValidateActivityInput
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.util.UUID
 import javax.inject.Inject
@@ -13,32 +13,32 @@ import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 
 @HiltViewModel
-class AddPerformanceViewModel @Inject constructor(
-    private val addPerformance: AddPerformanceUseCase,
-    private val validateInput: ValidatePerformanceInput,
+class AddActivityViewModel @Inject constructor(
+    private val addActivity: AddActivityUseCase,
+    private val validateInput: ValidateActivityInput,
     isRemoteAvailable: IsRemoteAvailableUseCase,
-) : MviViewModel<AddPerformanceState, AddPerformanceEvent, AddPerformanceEffect>(
-    AddPerformanceState(isRemoteAvailable = isRemoteAvailable()),
+) : MviViewModel<AddActivityState, AddActivityEvent, AddActivityEffect>(
+    AddActivityState(isRemoteAvailable = isRemoteAvailable()),
 ) {
 
-    override suspend fun handleEvent(event: AddPerformanceEvent) {
+    override suspend fun handleEvent(event: AddActivityEvent) {
         when (event) {
-            is AddPerformanceEvent.NameChanged ->
+            is AddActivityEvent.NameChanged ->
                 setState { copy(name = event.value, errors = errors.copy(name = null)) }
 
-            is AddPerformanceEvent.PlaceChanged ->
+            is AddActivityEvent.PlaceChanged ->
                 setState { copy(place = event.value, errors = errors.copy(place = null)) }
 
-            is AddPerformanceEvent.HoursChanged ->
+            is AddActivityEvent.HoursChanged ->
                 setState { copy(hours = boundDurationField(event.value, MAX_HOURS), errors = errors.copy(duration = null)) }
 
-            is AddPerformanceEvent.MinutesChanged ->
+            is AddActivityEvent.MinutesChanged ->
                 setState { copy(minutes = boundDurationField(event.value, MAX_MINUTES), errors = errors.copy(duration = null)) }
 
-            is AddPerformanceEvent.StorageTypeChanged ->
+            is AddActivityEvent.StorageTypeChanged ->
                 setState { copy(storageType = event.value) }
 
-            AddPerformanceEvent.SaveClicked -> save()
+            AddActivityEvent.SaveClicked -> save()
         }
     }
 
@@ -52,7 +52,7 @@ class AddPerformanceViewModel @Inject constructor(
         }
 
         setState { copy(isSaving = true) }
-        val performance = Performance(
+        val activity = Activity(
             id = UUID.randomUUID().toString(),
             name = state.name.trim(),
             place = state.place.trim(),
@@ -60,11 +60,11 @@ class AddPerformanceViewModel @Inject constructor(
             storageType = state.storageType,
             createdAt = System.currentTimeMillis(),
         )
-        addPerformance(performance)
-            .onSuccess { sendEffect(AddPerformanceEffect.Saved(state.storageType)) }
+        addActivity(activity)
+            .onSuccess { sendEffect(AddActivityEffect.Saved(state.storageType)) }
             .onFailure {
                 setState { copy(isSaving = false) }
-                sendEffect(AddPerformanceEffect.ShowMessage(it.userMessage()))
+                sendEffect(AddActivityEffect.ShowMessage(it.userMessage()))
             }
     }
 }
@@ -72,7 +72,7 @@ class AddPerformanceViewModel @Inject constructor(
 private const val MAX_HOURS = 23
 private const val MAX_MINUTES = 59
 
-private fun AddPerformanceState.toDuration(): Duration =
+private fun AddActivityState.toDuration(): Duration =
     (hours.toLongOrNull() ?: 0L).hours + (minutes.toLongOrNull() ?: 0L).minutes
 
 /**
@@ -88,4 +88,4 @@ internal fun boundDurationField(input: String, max: Int): String {
 }
 
 private fun Throwable.userMessage(): String =
-    message ?: "Couldn't save the performance. Please try again."
+    message ?: "Couldn't save the activity. Please try again."

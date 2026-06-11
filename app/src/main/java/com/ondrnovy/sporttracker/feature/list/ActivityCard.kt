@@ -33,12 +33,12 @@ import com.ondrnovy.sporttracker.core.ui.components.icon
 import com.ondrnovy.sporttracker.core.ui.theme.storagePalette
 import com.ondrnovy.sporttracker.core.ui.util.formatAsDateTime
 import com.ondrnovy.sporttracker.core.ui.util.formatHuman
-import com.ondrnovy.sporttracker.domain.model.Performance
+import com.ondrnovy.sporttracker.domain.model.Activity
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PerformanceCard(
-    performance: Performance,
+fun ActivityCard(
+    activity: Activity,
     onDelete: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -60,13 +60,13 @@ fun PerformanceCard(
         enableDismissFromEndToStart = true,
         backgroundContent = { DeleteBackground() },
     ) {
-        PerformanceCardContent(performance)
+        ActivityCardContent(activity)
     }
 }
 
 @Composable
-private fun PerformanceCardContent(performance: Performance) {
-    val palette = storagePalette(performance.storageType)
+private fun ActivityCardContent(activity: Activity) {
+    val palette = storagePalette(activity.storageType)
     Card(modifier = Modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.padding(16.dp),
@@ -81,7 +81,7 @@ private fun PerformanceCardContent(performance: Performance) {
             ) {
                 Surface(color = palette.container, modifier = Modifier.fillMaxSize()) {}
                 Icon(
-                    imageVector = performance.storageType.icon,
+                    imageVector = activity.storageType.icon,
                     contentDescription = null,
                     tint = palette.accent,
                     modifier = Modifier.size(22.dp),
@@ -94,15 +94,15 @@ private fun PerformanceCardContent(performance: Performance) {
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Text(
-                        text = performance.name,
+                        text = activity.name,
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.weight(1f),
                     )
-                    StorageBadge(storageType = performance.storageType)
+                    StorageBadge(storageType = activity.storageType)
                 }
                 IconLabel(
                     icon = { Icon(Icons.Filled.LocationOn, null, Modifier.size(16.dp)) },
-                    text = performance.place,
+                    text = activity.place,
                 )
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -110,11 +110,11 @@ private fun PerformanceCardContent(performance: Performance) {
                 ) {
                     IconLabel(
                         icon = { Icon(Icons.Filled.Timer, null, Modifier.size(16.dp)) },
-                        text = performance.duration.formatHuman(),
+                        text = activity.duration.formatHuman(),
                         emphasised = true,
                     )
                     Text(
-                        text = performance.createdAt.formatAsDateTime(),
+                        text = activity.createdAt.formatAsDateTime(),
                         style = MaterialTheme.typography.labelMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )

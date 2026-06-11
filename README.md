@@ -14,7 +14,7 @@ Jetpack Compose, Clean Architecture and an MVI presentation layer.
 
 | Requirement | Where |
 | --- | --- |
-| Enter name, location and duration of an activity | **New performance** screen |
+| Enter name, location and duration of an activity | **New activity** screen |
 | Choose local DB **or** backend per record | `Save to` segmented selector |
 | Persist to the selected storage | Room / Firestore behind one repository |
 | List saved records filtered by `All / Local / Remote` | **Sport Tracker** (home) screen |
@@ -29,7 +29,7 @@ dark mode, and unit tests for the domain and data layers.
 
 ```
 ┌──────────────────────────┐        FAB "Add"        ┌──────────────────────────┐
-│   Performance list        │  ───────────────────▶  │   New performance         │
+│   Activity list        │  ───────────────────▶  │   New activity         │
 │   (start destination)     │                         │   (entry form)            │
 │   All · Local · Remote    │  ◀───────────────────  │   save → back to list     │
 └──────────────────────────┘     back / after save   └──────────────────────────┘
@@ -63,11 +63,11 @@ presentation (Compose + MVI)
       data  (Room • Firestore • repository that merges them)
 ```
 
-- **domain** — framework-free. `Performance`, `StorageType`, `StorageFilter`, the
-  `PerformanceRepository` contract, use cases and form validation. Knows nothing about
+- **domain** — framework-free. `Activity`, `StorageType`, `StorageFilter`, the
+  `ActivityRepository` contract, use cases and form validation. Knows nothing about
   Room, Firestore or Android.
-- **data** — `RoomPerformanceDataSource` and `FirestorePerformanceDataSource` sit behind
-  data-source interfaces; `PerformanceRepositoryImpl` is the only place that knows there
+- **data** — `RoomActivityDataSource` and `FirestoreActivityDataSource` sit behind
+  data-source interfaces; `ActivityRepositoryImpl` is the only place that knows there
   are *two* stores. For `All` it `combine`s both reactive streams and sorts by recency.
 - **presentation** — one `MviViewModel` base gives every screen the same shape: a single
   immutable `State`, an `onEvent` intent funnel, and a one-shot `Effect` stream for

@@ -7,8 +7,8 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.ondrnovy.sporttracker.feature.add.AddPerformanceRoute
-import com.ondrnovy.sporttracker.feature.list.PerformanceListRoute
+import com.ondrnovy.sporttracker.feature.add.AddActivityRoute
+import com.ondrnovy.sporttracker.feature.list.ActivityListRoute
 
 /**
  * App navigation graph.
@@ -22,7 +22,7 @@ fun SportTrackerNavHost(
 ) {
     NavHost(
         navController = navController,
-        startDestination = Destinations.PERFORMANCE_LIST,
+        startDestination = Destinations.ACTIVITY_LIST,
         enterTransition = {
             slideIntoContainer(AnimatedContentTransitionScope.SlideDirection.Start, tween(250))
         },
@@ -36,13 +36,13 @@ fun SportTrackerNavHost(
             slideOutOfContainer(AnimatedContentTransitionScope.SlideDirection.End, tween(250))
         },
     ) {
-        composable(Destinations.PERFORMANCE_LIST) {
-            PerformanceListRoute(
-                onAddPerformance = { navController.navigate(Destinations.ADD_PERFORMANCE) },
+        composable(Destinations.ACTIVITY_LIST) {
+            ActivityListRoute(
+                onAddActivity = { navController.navigate(Destinations.ADD_ACTIVITY) },
             )
         }
-        composable(Destinations.ADD_PERFORMANCE) {
-            AddPerformanceRoute(
+        composable(Destinations.ADD_ACTIVITY) {
+            AddActivityRoute(
                 onNavigateBack = { navController.popBackStack() },
             )
         }

@@ -1,10 +1,10 @@
 package com.ondrnovy.sporttracker.domain.usecase
 
-import com.ondrnovy.sporttracker.domain.repository.PerformanceRepository
+import com.ondrnovy.sporttracker.domain.repository.ActivityRepository
 import javax.inject.Inject
 
 class IsRemoteAvailableUseCase @Inject constructor(
-    private val repository: PerformanceRepository,
+    private val repository: ActivityRepository,
 ) {
     operator fun invoke(): Boolean = repository.isRemoteAvailable()
 }

@@ -1,16 +1,16 @@
 package com.ondrnovy.sporttracker.data.remote
 
-import com.ondrnovy.sporttracker.domain.model.Performance
+import com.ondrnovy.sporttracker.domain.model.Activity
 import kotlinx.coroutines.flow.Flow
 
 /** Remote (cloud) persistence backed by Cloud Firestore. */
-interface RemotePerformanceDataSource {
+interface RemoteActivityDataSource {
 
     /** Whether a Firebase configuration is present and the backend can be used. */
     val isConfigured: Boolean
 
-    fun observeAll(): Flow<List<Performance>>
-    suspend fun add(performance: Performance)
+    fun observeAll(): Flow<List<Activity>>
+    suspend fun add(activity: Activity)
     suspend fun delete(id: String)
 }
 

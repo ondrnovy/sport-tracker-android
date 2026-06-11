@@ -44,9 +44,9 @@ import com.ondrnovy.sporttracker.domain.model.StorageType
 import com.ondrnovy.sporttracker.domain.validation.FieldError
 
 @Composable
-fun AddPerformanceRoute(
+fun AddActivityRoute(
     onNavigateBack: () -> Unit,
-    viewModel: AddPerformanceViewModel = hiltViewModel(),
+    viewModel: AddActivityViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -54,14 +54,14 @@ fun AddPerformanceRoute(
     LaunchedEffect(Unit) {
         viewModel.effect.collect { effect ->
             when (effect) {
-                is AddPerformanceEffect.Saved -> onNavigateBack()
-                is AddPerformanceEffect.ShowMessage ->
+                is AddActivityEffect.Saved -> onNavigateBack()
+                is AddActivityEffect.ShowMessage ->
                     snackbarHostState.showSnackbar(effect.text)
             }
         }
     }
 
-    AddPerformanceScreen(
+    AddActivityScreen(
         state = state,
         snackbarHostState = snackbarHostState,
         onEvent = viewModel::onEvent,
@@ -71,16 +71,16 @@ fun AddPerformanceRoute(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AddPerformanceScreen(
-    state: AddPerformanceState,
+fun AddActivityScreen(
+    state: AddActivityState,
     snackbarHostState: SnackbarHostState,
-    onEvent: (AddPerformanceEvent) -> Unit,
+    onEvent: (AddActivityEvent) -> Unit,
     onNavigateBack: () -> Unit,
 ) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("New performance") },
+                title = { Text("New activity") },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
@@ -100,7 +100,7 @@ fun AddPerformanceScreen(
         ) {
             OutlinedTextField(
                 value = state.name,
-                onValueChange = { onEvent(AddPerformanceEvent.NameChanged(it)) },
+                onValueChange = { onEvent(AddActivityEvent.NameChanged(it)) },
                 label = { Text("Activity name") },
                 placeholder = { Text("Morning run") },
                 singleLine = true,
@@ -112,7 +112,7 @@ fun AddPerformanceScreen(
 
             OutlinedTextField(
                 value = state.place,
-                onValueChange = { onEvent(AddPerformanceEvent.PlaceChanged(it)) },
+                onValueChange = { onEvent(AddActivityEvent.PlaceChanged(it)) },
                 label = { Text("Location") },
                 placeholder = { Text("Stromovka park") },
                 singleLine = true,
@@ -126,18 +126,18 @@ fun AddPerformanceScreen(
                 hours = state.hours,
                 minutes = state.minutes,
                 error = state.errors.duration,
-                onHoursChange = { onEvent(AddPerformanceEvent.HoursChanged(it)) },
-                onMinutesChange = { onEvent(AddPerformanceEvent.MinutesChanged(it)) },
+                onHoursChange = { onEvent(AddActivityEvent.HoursChanged(it)) },
+                onMinutesChange = { onEvent(AddActivityEvent.MinutesChanged(it)) },
             )
 
             StorageSelector(
                 selected = state.storageType,
                 remoteAvailable = state.isRemoteAvailable,
-                onSelect = { onEvent(AddPerformanceEvent.StorageTypeChanged(it)) },
+                onSelect = { onEvent(AddActivityEvent.StorageTypeChanged(it)) },
             )
 
             Button(
-                onClick = { onEvent(AddPerformanceEvent.SaveClicked) },
+                onClick = { onEvent(AddActivityEvent.SaveClicked) },
                 enabled = !state.isSaving,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -150,7 +150,7 @@ fun AddPerformanceScreen(
                         color = MaterialTheme.colorScheme.onPrimary,
                     )
                 } else {
-                    Text("Save performance")
+                    Text("Save activity")
                 }
             }
         }

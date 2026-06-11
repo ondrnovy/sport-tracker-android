@@ -7,7 +7,7 @@ import kotlin.time.Duration
  * the data layer maps Room entities and Firestore documents onto it, and the UI
  * never sees anything else.
  */
-data class Performance(
+data class Activity(
     val id: String,
     val name: String,
     val place: String,

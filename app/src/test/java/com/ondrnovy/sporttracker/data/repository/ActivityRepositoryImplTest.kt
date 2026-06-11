@@ -1,9 +1,9 @@
 package com.ondrnovy.sporttracker.data.repository
 
 import app.cash.turbine.test
-import com.ondrnovy.sporttracker.data.local.LocalPerformanceDataSource
-import com.ondrnovy.sporttracker.data.remote.RemotePerformanceDataSource
-import com.ondrnovy.sporttracker.domain.model.Performance
+import com.ondrnovy.sporttracker.data.local.LocalActivityDataSource
+import com.ondrnovy.sporttracker.data.remote.RemoteActivityDataSource
+import com.ondrnovy.sporttracker.domain.model.Activity
 import com.ondrnovy.sporttracker.domain.model.StorageFilter
 import com.ondrnovy.sporttracker.domain.model.StorageType
 import kotlinx.coroutines.flow.Flow
@@ -13,18 +13,18 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 import kotlin.time.Duration.Companion.minutes
 
-class PerformanceRepositoryImplTest {
+class ActivityRepositoryImplTest {
 
     private val local = FakeLocalDataSource()
     private val remote = FakeRemoteDataSource()
-    private val repository = PerformanceRepositoryImpl(local, remote)
+    private val repository = ActivityRepositoryImpl(local, remote)
 
     @Test
     fun `ALL merges both stores sorted by newest first`() = runTest {
-        local.emit(listOf(performance("l1", StorageType.LOCAL, createdAt = 100)))
-        remote.emit(listOf(performance("r1", StorageType.REMOTE, createdAt = 200)))
+        local.emit(listOf(activity("l1", StorageType.LOCAL, createdAt = 100)))
+        remote.emit(listOf(activity("r1", StorageType.REMOTE, createdAt = 200)))
 
-        repository.observePerformances(StorageFilter.ALL).test {
+        repository.observeActivities(StorageFilter.ALL).test {
             val merged = awaitItem()
             assertEquals(listOf("r1", "l1"), merged.map { it.id })
         }
@@ -32,17 +32,17 @@ class PerformanceRepositoryImplTest {
 
     @Test
     fun `LOCAL filter only returns local records`() = runTest {
-        local.emit(listOf(performance("l1", StorageType.LOCAL)))
-        remote.emit(listOf(performance("r1", StorageType.REMOTE)))
+        local.emit(listOf(activity("l1", StorageType.LOCAL)))
+        remote.emit(listOf(activity("r1", StorageType.REMOTE)))
 
-        repository.observePerformances(StorageFilter.LOCAL).test {
+        repository.observeActivities(StorageFilter.LOCAL).test {
             assertEquals(listOf("l1"), awaitItem().map { it.id })
         }
     }
 
     @Test
     fun `add routes local records to the local store`() = runTest {
-        val result = repository.addPerformance(performance("l1", StorageType.LOCAL))
+        val result = repository.addActivity(activity("l1", StorageType.LOCAL))
 
         assertEquals(true, result.isSuccess)
         assertEquals(listOf("l1"), local.current().map { it.id })
@@ -50,17 +50,17 @@ class PerformanceRepositoryImplTest {
 
     @Test
     fun `add routes remote records to the remote store`() = runTest {
-        val result = repository.addPerformance(performance("r1", StorageType.REMOTE))
+        val result = repository.addActivity(activity("r1", StorageType.REMOTE))
 
         assertEquals(true, result.isSuccess)
         assertEquals(listOf("r1"), remote.current().map { it.id })
     }
 
-    private fun performance(
+    private fun activity(
         id: String,
         storageType: StorageType,
         createdAt: Long = 0L,
-    ) = Performance(
+    ) = Activity(
         id = id,
         name = "name-$id",
         place = "place-$id",
@@ -70,16 +70,16 @@ class PerformanceRepositoryImplTest {
     )
 }
 
-private class FakeLocalDataSource : LocalPerformanceDataSource {
-    private val items = MutableStateFlow<List<Performance>>(emptyList())
-    fun emit(value: List<Performance>) {
+private class FakeLocalDataSource : LocalActivityDataSource {
+    private val items = MutableStateFlow<List<Activity>>(emptyList())
+    fun emit(value: List<Activity>) {
         items.value = value
     }
 
-    fun current(): List<Performance> = items.value
-    override fun observeAll(): Flow<List<Performance>> = items
-    override suspend fun add(performance: Performance) {
-        items.value = items.value + performance
+    fun current(): List<Activity> = items.value
+    override fun observeAll(): Flow<List<Activity>> = items
+    override suspend fun add(activity: Activity) {
+        items.value = items.value + activity
     }
 
     override suspend fun delete(id: String) {
@@ -87,17 +87,17 @@ private class FakeLocalDataSource : LocalPerformanceDataSource {
     }
 }
 
-private class FakeRemoteDataSource : RemotePerformanceDataSource {
-    private val items = MutableStateFlow<List<Performance>>(emptyList())
+private class FakeRemoteDataSource : RemoteActivityDataSource {
+    private val items = MutableStateFlow<List<Activity>>(emptyList())
     override val isConfigured: Boolean = true
-    fun emit(value: List<Performance>) {
+    fun emit(value: List<Activity>) {
         items.value = value
     }
 
-    fun current(): List<Performance> = items.value
-    override fun observeAll(): Flow<List<Performance>> = items
-    override suspend fun add(performance: Performance) {
-        items.value = items.value + performance
+    fun current(): List<Activity> = items.value
+    override fun observeAll(): Flow<List<Activity>> = items
+    override suspend fun add(activity: Activity) {
+        items.value = items.value + activity
     }
 
     override suspend fun delete(id: String) {

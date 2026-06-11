@@ -5,8 +5,8 @@ import com.google.firebase.FirebaseApp
 import com.google.firebase.firestore.CollectionReference
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
-import com.ondrnovy.sporttracker.data.remote.dto.PerformanceDto
-import com.ondrnovy.sporttracker.domain.model.Performance
+import com.ondrnovy.sporttracker.data.remote.dto.ActivityDto
+import com.ondrnovy.sporttracker.domain.model.Activity
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
@@ -22,9 +22,9 @@ import javax.inject.Inject
  * writes fail with a clear [RemoteNotConfiguredException]. This keeps the app fully
  * functional on local storage alone.
  */
-class FirestorePerformanceDataSource @Inject constructor(
+class FirestoreActivityDataSource @Inject constructor(
     @ApplicationContext private val context: Context,
-) : RemotePerformanceDataSource {
+) : RemoteActivityDataSource {
 
     override val isConfigured: Boolean
         get() = FirebaseApp.getApps(context).isNotEmpty()
@@ -32,7 +32,7 @@ class FirestorePerformanceDataSource @Inject constructor(
     private fun collectionOrNull(): CollectionReference? =
         if (isConfigured) FirebaseFirestore.getInstance().collection(COLLECTION) else null
 
-    override fun observeAll(): Flow<List<Performance>> = callbackFlow {
+    override fun observeAll(): Flow<List<Activity>> = callbackFlow {
         val collection = collectionOrNull()
         if (collection == null) {
             trySend(emptyList())
@@ -47,7 +47,7 @@ class FirestorePerformanceDataSource @Inject constructor(
                     return@addSnapshotListener
                 }
                 val items = snapshot?.documents
-                    ?.mapNotNull { it.toObject(PerformanceDto::class.java) }
+                    ?.mapNotNull { it.toObject(ActivityDto::class.java) }
                     ?.map { it.toDomain() }
                     .orEmpty()
                 trySend(items)
@@ -55,9 +55,9 @@ class FirestorePerformanceDataSource @Inject constructor(
         awaitClose { registration.remove() }
     }
 
-    override suspend fun add(performance: Performance) {
+    override suspend fun add(activity: Activity) {
         val collection = collectionOrNull() ?: throw RemoteNotConfiguredException()
-        collection.document(performance.id).set(performance.toDto()).await()
+        collection.document(activity.id).set(activity.toDto()).await()
     }
 
     override suspend fun delete(id: String) {
@@ -66,7 +66,7 @@ class FirestorePerformanceDataSource @Inject constructor(
     }
 
     private companion object {
-        const val COLLECTION = "performances"
+        const val COLLECTION = "activities"
         const val FIELD_CREATED_AT = "createdAt"
     }
 }

@@ -6,8 +6,8 @@ enum class FieldError {
     MUST_BE_POSITIVE,
 }
 
-/** Per-field validation outcome for the add-performance form. */
-data class PerformanceFormErrors(
+/** Per-field validation outcome for the add-activity form. */
+data class ActivityFormErrors(
     val name: FieldError? = null,
     val place: FieldError? = null,
     val duration: FieldError? = null,

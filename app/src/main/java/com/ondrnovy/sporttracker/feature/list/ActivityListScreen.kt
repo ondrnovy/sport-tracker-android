@@ -38,15 +38,15 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ondrnovy.sporttracker.core.ui.theme.SportTrackerTheme
-import com.ondrnovy.sporttracker.domain.model.Performance
+import com.ondrnovy.sporttracker.domain.model.Activity
 import com.ondrnovy.sporttracker.domain.model.StorageFilter
 import com.ondrnovy.sporttracker.domain.model.StorageType
 import kotlin.time.Duration.Companion.minutes
 
 @Composable
-fun PerformanceListRoute(
-    onAddPerformance: () -> Unit,
-    viewModel: PerformanceListViewModel = hiltViewModel(),
+fun ActivityListRoute(
+    onAddActivity: () -> Unit,
+    viewModel: ActivityListViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -54,27 +54,27 @@ fun PerformanceListRoute(
     androidx.compose.runtime.LaunchedEffect(Unit) {
         viewModel.effect.collect { effect ->
             when (effect) {
-                is PerformanceListEffect.ShowMessage ->
+                is ActivityListEffect.ShowMessage ->
                     snackbarHostState.showSnackbar(effect.text)
             }
         }
     }
 
-    PerformanceListScreen(
+    ActivityListScreen(
         state = state,
         snackbarHostState = snackbarHostState,
         onEvent = viewModel::onEvent,
-        onAddPerformance = onAddPerformance,
+        onAddActivity = onAddActivity,
     )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PerformanceListScreen(
-    state: PerformanceListState,
+fun ActivityListScreen(
+    state: ActivityListState,
     snackbarHostState: SnackbarHostState,
-    onEvent: (PerformanceListEvent) -> Unit,
-    onAddPerformance: () -> Unit,
+    onEvent: (ActivityListEvent) -> Unit,
+    onAddActivity: () -> Unit,
 ) {
     Scaffold(
         topBar = {
@@ -82,7 +82,7 @@ fun PerformanceListScreen(
         },
         floatingActionButton = {
             ExtendedFloatingActionButton(
-                onClick = onAddPerformance,
+                onClick = onAddActivity,
                 icon = { Icon(Icons.Filled.Add, contentDescription = null) },
                 text = { Text("Add") },
             )
@@ -96,7 +96,7 @@ fun PerformanceListScreen(
         ) {
             FilterRow(
                 selected = state.filter,
-                onSelect = { onEvent(PerformanceListEvent.FilterSelected(it)) },
+                onSelect = { onEvent(ActivityListEvent.FilterSelected(it)) },
             )
 
             if (!state.isRemoteAvailable) {
@@ -107,9 +107,9 @@ fun PerformanceListScreen(
                 when {
                     state.isLoading -> LoadingState()
                     state.isEmpty -> EmptyState(filter = state.filter)
-                    else -> PerformanceList(
-                        items = state.performances,
-                        onDelete = { onEvent(PerformanceListEvent.DeleteRequested(it)) },
+                    else -> ActivityList(
+                        items = state.activities,
+                        onDelete = { onEvent(ActivityListEvent.DeleteRequested(it)) },
                     )
                 }
             }
@@ -141,9 +141,9 @@ private fun FilterRow(
 }
 
 @Composable
-private fun PerformanceList(
-    items: List<Performance>,
-    onDelete: (Performance) -> Unit,
+private fun ActivityList(
+    items: List<Activity>,
+    onDelete: (Activity) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     LazyColumn(
@@ -151,10 +151,10 @@ private fun PerformanceList(
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 96.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        items(items = items, key = { it.id }) { performance ->
-            PerformanceCard(
-                performance = performance,
-                onDelete = { onDelete(performance) },
+        items(items = items, key = { it.id }) { activity ->
+            ActivityCard(
+                activity = activity,
+                onDelete = { onDelete(activity) },
             )
         }
     }
@@ -187,9 +187,9 @@ private fun EmptyState(
         )
         Text(
             text = when (filter) {
-                StorageFilter.ALL -> "No performances yet"
-                StorageFilter.LOCAL -> "No local performances"
-                StorageFilter.REMOTE -> "No remote performances"
+                StorageFilter.ALL -> "No activities yet"
+                StorageFilter.LOCAL -> "No local activities"
+                StorageFilter.REMOTE -> "No remote activities"
             },
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.padding(top = 16.dp),
@@ -241,19 +241,19 @@ private val StorageFilter.displayName: String
 
 @Preview(showBackground = true)
 @Composable
-private fun PerformanceListPreview() {
+private fun ActivityListPreview() {
     SportTrackerTheme {
-        PerformanceListScreen(
-            state = PerformanceListState(
+        ActivityListScreen(
+            state = ActivityListState(
                 isLoading = false,
-                performances = listOf(
-                    Performance("1", "Morning run", "Stromovka", 42.minutes, StorageType.LOCAL, 0),
-                    Performance("2", "Swim", "Podolí", 35.minutes, StorageType.REMOTE, 0),
+                activities = listOf(
+                    Activity("1", "Morning run", "Stromovka", 42.minutes, StorageType.LOCAL, 0),
+                    Activity("2", "Swim", "Podolí", 35.minutes, StorageType.REMOTE, 0),
                 ),
             ),
             snackbarHostState = remember { SnackbarHostState() },
             onEvent = {},
-            onAddPerformance = {},
+            onAddActivity = {},
         )
     }
 }

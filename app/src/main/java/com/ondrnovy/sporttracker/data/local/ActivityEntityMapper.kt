@@ -1,20 +1,20 @@
-package com.ondrnovy.sporttracker.data.remote
+package com.ondrnovy.sporttracker.data.local
 
-import com.ondrnovy.sporttracker.data.remote.dto.PerformanceDto
-import com.ondrnovy.sporttracker.domain.model.Performance
+import com.ondrnovy.sporttracker.data.local.entity.ActivityEntity
+import com.ondrnovy.sporttracker.domain.model.Activity
 import com.ondrnovy.sporttracker.domain.model.StorageType
 import kotlin.time.Duration.Companion.seconds
 
-fun PerformanceDto.toDomain(): Performance = Performance(
+fun ActivityEntity.toDomain(): Activity = Activity(
     id = id,
     name = name,
     place = place,
     duration = durationSeconds.seconds,
-    storageType = StorageType.REMOTE,
+    storageType = StorageType.LOCAL,
     createdAt = createdAt,
 )
 
-fun Performance.toDto(): PerformanceDto = PerformanceDto(
+fun Activity.toEntity(): ActivityEntity = ActivityEntity(
     id = id,
     name = name,
     place = place,
