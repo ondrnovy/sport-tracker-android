@@ -14,5 +14,6 @@ data class ActivityEntity(
     val name: String,
     val place: String,
     val durationSeconds: Long,
+    val date: Long,
     val createdAt: Long,
 )

@@ -1,6 +1,8 @@
 package com.ondrnovy.sporttracker.feature.list
 
 import android.content.res.Configuration
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -40,6 +42,9 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ondrnovy.sporttracker.core.ui.theme.SportTrackerTheme
+import com.ondrnovy.sporttracker.core.ui.util.asDateHeaderLabel
+import com.ondrnovy.sporttracker.core.ui.util.toActivityLocalDate
+import com.ondrnovy.sporttracker.core.ui.util.todayUtcMillis
 import com.ondrnovy.sporttracker.domain.model.Activity
 import com.ondrnovy.sporttracker.domain.model.StorageFilter
 import com.ondrnovy.sporttracker.domain.model.StorageType
@@ -176,24 +181,50 @@ private fun FilterChips(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun ActivityList(
     items: List<Activity>,
     onDelete: (Activity) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    // Group by the chosen day, newest day first. Within a day the items keep their source
+    // order (createdAt-descending), so the most recently logged activity sits on top.
+    val groups = remember(items) {
+        items.groupBy { it.date.toActivityLocalDate() }
+            .entries
+            .sortedByDescending { it.key }
+    }
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 96.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        items(items = items, key = { it.id }) { activity ->
-            ActivityCard(
-                activity = activity,
-                onDelete = { onDelete(activity) },
-            )
+        groups.forEach { (date, dayItems) ->
+            stickyHeader(key = "header-$date") {
+                DateHeader(label = date.asDateHeaderLabel())
+            }
+            items(items = dayItems, key = { it.id }) { activity ->
+                ActivityCard(
+                    activity = activity,
+                    onDelete = { onDelete(activity) },
+                )
+            }
         }
     }
+}
+
+@Composable
+private fun DateHeader(label: String) {
+    Text(
+        text = label,
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(MaterialTheme.colorScheme.background)
+            .padding(top = 8.dp, bottom = 6.dp, start = 4.dp),
+    )
 }
 
 @Composable
@@ -284,8 +315,9 @@ private fun ActivityListPreview() {
             state = ActivityListState(
                 isLoading = false,
                 activities = listOf(
-                    Activity("1", "Morning run", "Stromovka", 42.minutes, StorageType.LOCAL, 0),
-                    Activity("2", "Swim", "Podolí", 35.minutes, StorageType.REMOTE, 0),
+                    Activity("1", "Morning run", "Stromovka", 42.minutes, todayUtcMillis(), StorageType.LOCAL, 2),
+                    Activity("2", "Swim", "Podolí", 35.minutes, todayUtcMillis(), StorageType.REMOTE, 1),
+                    Activity("3", "Cycling", "Říčany", 95.minutes, todayUtcMillis() - 86_400_000L, StorageType.LOCAL, 0),
                 ),
             ),
             snackbarHostState = remember { SnackbarHostState() },

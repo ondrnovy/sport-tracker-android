@@ -6,7 +6,7 @@ import com.ondrnovy.sporttracker.data.local.entity.ActivityEntity
 
 @Database(
     entities = [ActivityEntity::class],
-    version = 1,
+    version = 2,
     exportSchema = false,
 )
 abstract class SportTrackerDatabase : RoomDatabase() {

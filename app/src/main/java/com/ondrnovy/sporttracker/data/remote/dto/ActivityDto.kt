@@ -9,5 +9,6 @@ data class ActivityDto(
     val name: String = "",
     val place: String = "",
     val durationSeconds: Long = 0L,
+    val date: Long = 0L,
     val createdAt: Long = 0L,
 )

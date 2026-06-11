@@ -31,7 +31,6 @@ import androidx.compose.ui.unit.dp
 import com.ondrnovy.sporttracker.core.ui.components.StorageBadge
 import com.ondrnovy.sporttracker.core.ui.components.icon
 import com.ondrnovy.sporttracker.core.ui.theme.storagePalette
-import com.ondrnovy.sporttracker.core.ui.util.formatAsDateTime
 import com.ondrnovy.sporttracker.core.ui.util.formatHuman
 import com.ondrnovy.sporttracker.domain.model.Activity
 
@@ -104,21 +103,11 @@ private fun ActivityCardContent(activity: Activity) {
                     icon = { Icon(Icons.Filled.LocationOn, null, Modifier.size(16.dp)) },
                     text = activity.place,
                 )
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    IconLabel(
-                        icon = { Icon(Icons.Filled.Timer, null, Modifier.size(16.dp)) },
-                        text = activity.duration.formatHuman(),
-                        emphasised = true,
-                    )
-                    Text(
-                        text = activity.createdAt.formatAsDateTime(),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+                IconLabel(
+                    icon = { Icon(Icons.Filled.Timer, null, Modifier.size(16.dp)) },
+                    text = activity.duration.formatHuman(),
+                    emphasised = true,
+                )
             }
         }
     }

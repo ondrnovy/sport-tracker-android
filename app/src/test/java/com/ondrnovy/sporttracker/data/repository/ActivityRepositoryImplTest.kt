@@ -65,6 +65,7 @@ class ActivityRepositoryImplTest {
         name = "name-$id",
         place = "place-$id",
         duration = 10.minutes,
+        date = createdAt,
         storageType = storageType,
         createdAt = createdAt,
     )

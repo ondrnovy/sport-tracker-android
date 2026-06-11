@@ -10,6 +10,7 @@ fun ActivityDto.toDomain(): Activity = Activity(
     name = name,
     place = place,
     duration = durationSeconds.seconds,
+    date = date,
     storageType = StorageType.REMOTE,
     createdAt = createdAt,
 )
@@ -19,5 +20,6 @@ fun Activity.toDto(): ActivityDto = ActivityDto(
     name = name,
     place = place,
     durationSeconds = duration.inWholeSeconds,
+    date = date,
     createdAt = createdAt,
 )

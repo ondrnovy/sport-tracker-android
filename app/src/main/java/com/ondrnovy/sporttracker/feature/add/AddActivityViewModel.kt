@@ -35,6 +35,9 @@ class AddActivityViewModel @Inject constructor(
             is AddActivityEvent.MinutesChanged ->
                 setState { copy(minutes = boundDurationField(event.value, MAX_MINUTES), errors = errors.copy(duration = null)) }
 
+            is AddActivityEvent.DateChanged ->
+                setState { copy(date = event.millis) }
+
             is AddActivityEvent.StorageTypeChanged ->
                 setState { copy(storageType = event.value) }
 
@@ -57,6 +60,7 @@ class AddActivityViewModel @Inject constructor(
             name = state.name.trim(),
             place = state.place.trim(),
             duration = duration,
+            date = state.date,
             storageType = state.storageType,
             createdAt = System.currentTimeMillis(),
         )

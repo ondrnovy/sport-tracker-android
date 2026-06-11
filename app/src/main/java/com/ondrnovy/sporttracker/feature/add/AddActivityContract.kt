@@ -3,6 +3,7 @@ package com.ondrnovy.sporttracker.feature.add
 import com.ondrnovy.sporttracker.core.mvi.UiEffect
 import com.ondrnovy.sporttracker.core.mvi.UiEvent
 import com.ondrnovy.sporttracker.core.mvi.UiState
+import com.ondrnovy.sporttracker.core.ui.util.todayUtcMillis
 import com.ondrnovy.sporttracker.domain.model.StorageType
 import com.ondrnovy.sporttracker.domain.validation.ActivityFormErrors
 
@@ -11,6 +12,7 @@ data class AddActivityState(
     val place: String = "",
     val hours: String = "",
     val minutes: String = "",
+    val date: Long = todayUtcMillis(),
     val storageType: StorageType = StorageType.LOCAL,
     val errors: ActivityFormErrors = ActivityFormErrors(),
     val isSaving: Boolean = false,
@@ -22,6 +24,7 @@ sealed interface AddActivityEvent : UiEvent {
     data class PlaceChanged(val value: String) : AddActivityEvent
     data class HoursChanged(val value: String) : AddActivityEvent
     data class MinutesChanged(val value: String) : AddActivityEvent
+    data class DateChanged(val millis: Long) : AddActivityEvent
     data class StorageTypeChanged(val value: StorageType) : AddActivityEvent
     data object SaveClicked : AddActivityEvent
 }

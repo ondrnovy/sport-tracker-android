@@ -14,16 +14,17 @@ Jetpack Compose, Clean Architecture and an MVI presentation layer.
 
 | Requirement | Where |
 | --- | --- |
-| Enter name, location and duration of an activity | **New activity** screen |
+| Enter name, location, date and duration of an activity | **New activity** screen |
 | Choose local DB **or** backend per record | `Save to` segmented selector |
 | Persist to the selected storage | Room / Firestore behind one repository |
 | List saved records filtered by `All / Local / Remote` | **Sport Tracker** (home) screen |
 | Colour-code records by storage type | Amber = local, blue = remote |
 | Works in portrait and landscape | Scrollable, responsive Compose layouts |
 
-Extras on top of the brief: swipe-to-delete, real-time cloud sync (Firestore snapshot
-listeners), input validation, empty/loading states, Material 3 with dynamic colour and
-dark mode, and unit tests for the domain and data layers.
+Extras on top of the brief: a date picker with the list grouped into sticky
+`Today / Yesterday / date` sections, swipe-to-delete, real-time cloud sync (Firestore
+snapshot listeners), input validation, empty/loading states, Material 3 with dynamic
+colour and dark mode, a Room migration, and unit tests for the domain and data layers.
 
 ## Navigation flow — and why
 

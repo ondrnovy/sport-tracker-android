@@ -12,6 +12,9 @@ data class Activity(
     val name: String,
     val place: String,
     val duration: Duration,
+    /** UTC-midnight epoch millis of the day the activity took place (user-chosen). */
+    val date: Long,
     val storageType: StorageType,
+    /** Epoch millis when the record was logged – used for stable ordering within a day. */
     val createdAt: Long,
 )

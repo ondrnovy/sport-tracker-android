@@ -10,6 +10,7 @@ fun ActivityEntity.toDomain(): Activity = Activity(
     name = name,
     place = place,
     duration = durationSeconds.seconds,
+    date = date,
     storageType = StorageType.LOCAL,
     createdAt = createdAt,
 )
@@ -19,5 +20,6 @@ fun Activity.toEntity(): ActivityEntity = ActivityEntity(
     name = name,
     place = place,
     durationSeconds = duration.inWholeSeconds,
+    date = date,
     createdAt = createdAt,
 )
