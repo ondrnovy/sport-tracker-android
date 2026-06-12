@@ -1,0 +1,37 @@
+<resources>
+    <!-- List screen -->
+    <string name="action_add">Přidat</string>
+    <string name="filter_all">Vše</string>
+    <string name="storage_local">Lokální</string>
+    <string name="storage_remote">Vzdálené</string>
+    <string name="empty_all_title">Zatím žádné aktivity</string>
+    <string name="empty_local_title">Žádné lokální aktivity</string>
+    <string name="empty_remote_title">Žádné vzdálené aktivity</string>
+    <string name="empty_subtitle">Klepnutím na Přidat zaznamenáš svou první aktivitu.</string>
+    <string name="remote_unavailable">Vzdálené úložiště není nastaveno – záznamy se ukládají jen lokálně.</string>
+    <string name="error_load_remote">Nepodařilo se načíst vzdálené záznamy.</string>
+    <string name="error_delete">Nepodařilo se smazat záznam.</string>
+    <string name="date_today">Dnes</string>
+    <string name="date_yesterday">Včera</string>
+    <string name="cd_delete">Smazat</string>
+
+    <!-- Add activity screen -->
+    <string name="add_title">Nová aktivita</string>
+    <string name="cd_back">Zpět</string>
+    <string name="field_name_label">Název aktivity</string>
+    <string name="field_name_hint">Ranní běh</string>
+    <string name="field_location_label">Místo</string>
+    <string name="field_location_hint">Stromovka</string>
+    <string name="field_date_label">Datum</string>
+    <string name="field_duration_label">Délka trvání</string>
+    <string name="field_hours_label">Hodiny</string>
+    <string name="field_minutes_label">Minuty</string>
+    <string name="field_storage_label">Uložit do</string>
+    <string name="storage_remote_requires">Vzdálené úložiště vyžaduje konfiguraci Firebase.</string>
+    <string name="action_save">Uložit aktivitu</string>
+    <string name="dialog_ok">OK</string>
+    <string name="dialog_cancel">Zrušit</string>
+    <string name="error_field_required">Toto pole je povinné</string>
+    <string name="error_duration_positive">Zadej délku trvání větší než nula</string>
+    <string name="error_save">Nepodařilo se uložit aktivitu. Zkus to znovu.</string>
+</resources>

@@ -26,8 +26,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.ondrnovy.sporttracker.R
 import com.ondrnovy.sporttracker.core.ui.components.StorageBadge
 import com.ondrnovy.sporttracker.core.ui.components.icon
 import com.ondrnovy.sporttracker.core.ui.theme.storagePalette
@@ -156,7 +158,7 @@ private fun DeleteBackground() {
         ) {
             Icon(
                 imageVector = Icons.Filled.Delete,
-                contentDescription = "Delete",
+                contentDescription = stringResource(R.string.cd_delete),
                 tint = MaterialTheme.colorScheme.onErrorContainer,
             )
         }

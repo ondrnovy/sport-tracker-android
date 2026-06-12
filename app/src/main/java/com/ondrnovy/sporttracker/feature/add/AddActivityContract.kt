@@ -1,5 +1,6 @@
 package com.ondrnovy.sporttracker.feature.add
 
+import androidx.annotation.StringRes
 import com.ondrnovy.sporttracker.core.mvi.UiEffect
 import com.ondrnovy.sporttracker.core.mvi.UiEvent
 import com.ondrnovy.sporttracker.core.mvi.UiState
@@ -32,5 +33,5 @@ sealed interface AddActivityEvent : UiEvent {
 sealed interface AddActivityEffect : UiEffect {
     /** Save succeeded – the screen should navigate back to the list. */
     data class Saved(val storageType: StorageType) : AddActivityEffect
-    data class ShowMessage(val text: String) : AddActivityEffect
+    data class ShowMessage(@StringRes val messageResId: Int) : AddActivityEffect
 }

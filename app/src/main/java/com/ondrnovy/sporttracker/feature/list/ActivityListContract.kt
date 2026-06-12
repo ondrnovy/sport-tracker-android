@@ -1,5 +1,6 @@
 package com.ondrnovy.sporttracker.feature.list
 
+import androidx.annotation.StringRes
 import com.ondrnovy.sporttracker.core.mvi.UiEffect
 import com.ondrnovy.sporttracker.core.mvi.UiEvent
 import com.ondrnovy.sporttracker.core.mvi.UiState
@@ -21,5 +22,5 @@ sealed interface ActivityListEvent : UiEvent {
 }
 
 sealed interface ActivityListEffect : UiEffect {
-    data class ShowMessage(val text: String) : ActivityListEffect
+    data class ShowMessage(@StringRes val messageResId: Int) : ActivityListEffect
 }

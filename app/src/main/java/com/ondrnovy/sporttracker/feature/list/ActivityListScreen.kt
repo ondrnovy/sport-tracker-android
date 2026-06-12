@@ -1,6 +1,7 @@
 package com.ondrnovy.sporttracker.feature.list
 
 import android.content.res.Configuration
+import androidx.annotation.StringRes
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -31,23 +32,28 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.ondrnovy.sporttracker.R
 import com.ondrnovy.sporttracker.core.ui.theme.SportTrackerTheme
-import com.ondrnovy.sporttracker.core.ui.util.asDateHeaderLabel
+import com.ondrnovy.sporttracker.core.ui.util.formatMedium
 import com.ondrnovy.sporttracker.core.ui.util.toActivityLocalDate
 import com.ondrnovy.sporttracker.core.ui.util.todayUtcMillis
 import com.ondrnovy.sporttracker.domain.model.Activity
 import com.ondrnovy.sporttracker.domain.model.StorageFilter
 import com.ondrnovy.sporttracker.domain.model.StorageType
+import java.time.LocalDate
 import kotlin.time.Duration.Companion.minutes
 
 @Composable
@@ -57,12 +63,13 @@ fun ActivityListRoute(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
+    val context = LocalContext.current
 
-    androidx.compose.runtime.LaunchedEffect(Unit) {
+    LaunchedEffect(Unit) {
         viewModel.effect.collect { effect ->
             when (effect) {
                 is ActivityListEffect.ShowMessage ->
-                    snackbarHostState.showSnackbar(effect.text)
+                    snackbarHostState.showSnackbar(context.getString(effect.messageResId))
             }
         }
     }
@@ -92,7 +99,7 @@ fun ActivityListScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Sport Tracker") },
+                title = { Text(stringResource(R.string.app_name)) },
                 actions = {
                     if (isLandscape) {
                         FilterChips(
@@ -108,7 +115,7 @@ fun ActivityListScreen(
             ExtendedFloatingActionButton(
                 onClick = onAddActivity,
                 icon = { Icon(Icons.Filled.Add, contentDescription = null) },
-                text = { Text("Add") },
+                text = { Text(stringResource(R.string.action_add)) },
             )
         },
         snackbarHost = { SnackbarHost(snackbarHostState) },
@@ -175,7 +182,7 @@ private fun FilterChips(
             FilterChip(
                 selected = filter == selected,
                 onClick = { onSelect(filter) },
-                label = { Text(filter.displayName) },
+                label = { Text(stringResource(filter.labelRes)) },
             )
         }
     }
@@ -202,7 +209,7 @@ private fun ActivityList(
     ) {
         groups.forEach { (date, dayItems) ->
             stickyHeader(key = "header-$date") {
-                DateHeader(label = date.asDateHeaderLabel())
+                DateHeader(date = date)
             }
             items(items = dayItems, key = { it.id }) { activity ->
                 ActivityCard(
@@ -215,7 +222,12 @@ private fun ActivityList(
 }
 
 @Composable
-private fun DateHeader(label: String) {
+private fun DateHeader(date: LocalDate) {
+    val label = when (date) {
+        LocalDate.now() -> stringResource(R.string.date_today)
+        LocalDate.now().minusDays(1) -> stringResource(R.string.date_yesterday)
+        else -> date.formatMedium()
+    }
     Text(
         text = label,
         style = MaterialTheme.typography.labelMedium,
@@ -253,16 +265,18 @@ private fun EmptyState(
             tint = MaterialTheme.colorScheme.primary,
         )
         Text(
-            text = when (filter) {
-                StorageFilter.ALL -> "No activities yet"
-                StorageFilter.LOCAL -> "No local activities"
-                StorageFilter.REMOTE -> "No remote activities"
-            },
+            text = stringResource(
+                when (filter) {
+                    StorageFilter.ALL -> R.string.empty_all_title
+                    StorageFilter.LOCAL -> R.string.empty_local_title
+                    StorageFilter.REMOTE -> R.string.empty_remote_title
+                },
+            ),
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.padding(top = 16.dp),
         )
         Text(
-            text = "Tap Add to record your first activity.",
+            text = stringResource(R.string.empty_subtitle),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             textAlign = TextAlign.Center,
@@ -291,7 +305,7 @@ private fun RemoteUnavailableBanner(modifier: Modifier = Modifier) {
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Text(
-                text = "Remote backend isn't configured – records save locally only.",
+                text = stringResource(R.string.remote_unavailable),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -299,11 +313,12 @@ private fun RemoteUnavailableBanner(modifier: Modifier = Modifier) {
     }
 }
 
-private val StorageFilter.displayName: String
+@get:StringRes
+private val StorageFilter.labelRes: Int
     get() = when (this) {
-        StorageFilter.ALL -> "All"
-        StorageFilter.LOCAL -> "Local"
-        StorageFilter.REMOTE -> "Remote"
+        StorageFilter.ALL -> R.string.filter_all
+        StorageFilter.LOCAL -> R.string.storage_local
+        StorageFilter.REMOTE -> R.string.storage_remote
     }
 
 @Preview(name = "Portrait", showBackground = true)

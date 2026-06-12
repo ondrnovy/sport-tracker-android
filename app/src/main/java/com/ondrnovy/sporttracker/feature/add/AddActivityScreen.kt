@@ -1,5 +1,6 @@
 package com.ondrnovy.sporttracker.feature.add
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -42,11 +43,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.ondrnovy.sporttracker.R
 import com.ondrnovy.sporttracker.core.ui.components.icon
 import com.ondrnovy.sporttracker.core.ui.components.label
 import com.ondrnovy.sporttracker.core.ui.util.formatAsDate
@@ -60,13 +64,14 @@ fun AddActivityRoute(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
+    val context = LocalContext.current
 
     LaunchedEffect(Unit) {
         viewModel.effect.collect { effect ->
             when (effect) {
                 is AddActivityEffect.Saved -> onNavigateBack()
                 is AddActivityEffect.ShowMessage ->
-                    snackbarHostState.showSnackbar(effect.text)
+                    snackbarHostState.showSnackbar(context.getString(effect.messageResId))
             }
         }
     }
@@ -90,10 +95,13 @@ fun AddActivityScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("New activity") },
+                title = { Text(stringResource(R.string.add_title)) },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.cd_back),
+                        )
                     }
                 },
             )
@@ -111,11 +119,11 @@ fun AddActivityScreen(
             OutlinedTextField(
                 value = state.name,
                 onValueChange = { onEvent(AddActivityEvent.NameChanged(it)) },
-                label = { Text("Activity name") },
-                placeholder = { FieldPlaceholder("Morning run") },
+                label = { Text(stringResource(R.string.field_name_label)) },
+                placeholder = { FieldPlaceholder(stringResource(R.string.field_name_hint)) },
                 singleLine = true,
                 isError = state.errors.name != null,
-                supportingText = state.errors.name?.let { { Text(it.asText()) } },
+                supportingText = state.errors.name?.let { { Text(stringResource(it.messageRes)) } },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -123,11 +131,11 @@ fun AddActivityScreen(
             OutlinedTextField(
                 value = state.place,
                 onValueChange = { onEvent(AddActivityEvent.PlaceChanged(it)) },
-                label = { Text("Location") },
-                placeholder = { FieldPlaceholder("Stromovka park") },
+                label = { Text(stringResource(R.string.field_location_label)) },
+                placeholder = { FieldPlaceholder(stringResource(R.string.field_location_hint)) },
                 singleLine = true,
                 isError = state.errors.place != null,
-                supportingText = state.errors.place?.let { { Text(it.asText()) } },
+                supportingText = state.errors.place?.let { { Text(stringResource(it.messageRes)) } },
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
                 modifier = Modifier.fillMaxWidth(),
             )
@@ -165,7 +173,7 @@ fun AddActivityScreen(
                         color = MaterialTheme.colorScheme.onPrimary,
                     )
                 } else {
-                    Text("Save activity")
+                    Text(stringResource(R.string.action_save))
                 }
             }
         }
@@ -196,7 +204,7 @@ private fun DateField(
             value = date.formatAsDate(),
             onValueChange = {},
             readOnly = true,
-            label = { Text("Date") },
+            label = { Text(stringResource(R.string.field_date_label)) },
             trailingIcon = {
                 Icon(Icons.Filled.CalendarToday, contentDescription = null)
             },
@@ -219,10 +227,12 @@ private fun DateField(
                         pickerState.selectedDateMillis?.let(onDateChange)
                         showPicker = false
                     },
-                ) { Text("OK") }
+                ) { Text(stringResource(R.string.dialog_ok)) }
             },
             dismissButton = {
-                TextButton(onClick = { showPicker = false }) { Text("Cancel") }
+                TextButton(onClick = { showPicker = false }) {
+                    Text(stringResource(R.string.dialog_cancel))
+                }
             },
         ) {
             DatePicker(state = pickerState)
@@ -240,7 +250,7 @@ private fun DurationField(
 ) {
     Column {
         Text(
-            text = "Duration",
+            text = stringResource(R.string.field_duration_label),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(bottom = 4.dp),
@@ -249,8 +259,8 @@ private fun DurationField(
             OutlinedTextField(
                 value = hours,
                 onValueChange = onHoursChange,
-                label = { Text("Hours") },
-                placeholder = { FieldPlaceholder("0–23") },
+                label = { Text(stringResource(R.string.field_hours_label)) },
+                placeholder = { FieldPlaceholder(stringResource(R.string.hint_hours)) },
                 singleLine = true,
                 isError = error != null,
                 keyboardOptions = KeyboardOptions(
@@ -262,8 +272,8 @@ private fun DurationField(
             OutlinedTextField(
                 value = minutes,
                 onValueChange = onMinutesChange,
-                label = { Text("Minutes") },
-                placeholder = { FieldPlaceholder("0–59") },
+                label = { Text(stringResource(R.string.field_minutes_label)) },
+                placeholder = { FieldPlaceholder(stringResource(R.string.hint_minutes)) },
                 singleLine = true,
                 isError = error != null,
                 keyboardOptions = KeyboardOptions(
@@ -275,7 +285,7 @@ private fun DurationField(
         }
         if (error != null) {
             Text(
-                text = error.asText(),
+                text = stringResource(error.messageRes),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.error,
                 modifier = Modifier.padding(start = 4.dp, top = 4.dp),
@@ -293,7 +303,7 @@ private fun StorageSelector(
 ) {
     Column {
         Text(
-            text = "Save to",
+            text = stringResource(R.string.field_storage_label),
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(bottom = 4.dp),
@@ -314,13 +324,13 @@ private fun StorageSelector(
                             modifier = Modifier.size(18.dp),
                         )
                     },
-                    label = { Text(type.label) },
+                    label = { Text(type.label()) },
                 )
             }
         }
         if (!remoteAvailable) {
             Text(
-                text = "Remote requires a Firebase configuration.",
+                text = stringResource(R.string.storage_remote_requires),
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(start = 4.dp, top = 4.dp),
@@ -329,7 +339,9 @@ private fun StorageSelector(
     }
 }
 
-private fun FieldError.asText(): String = when (this) {
-    FieldError.REQUIRED -> "This field is required"
-    FieldError.MUST_BE_POSITIVE -> "Enter a duration greater than zero"
-}
+@get:StringRes
+private val FieldError.messageRes: Int
+    get() = when (this) {
+        FieldError.REQUIRED -> R.string.error_field_required
+        FieldError.MUST_BE_POSITIVE -> R.string.error_duration_positive
+    }

@@ -1,3 +1,41 @@
 <resources>
-    <string name="app_name">Sport Tracker</string>
+    <string name="app_name" translatable="false">Sport Tracker</string>
+
+    <!-- List screen -->
+    <string name="action_add">Add</string>
+    <string name="filter_all">All</string>
+    <string name="storage_local">Local</string>
+    <string name="storage_remote">Remote</string>
+    <string name="empty_all_title">No activities yet</string>
+    <string name="empty_local_title">No local activities</string>
+    <string name="empty_remote_title">No remote activities</string>
+    <string name="empty_subtitle">Tap Add to record your first activity.</string>
+    <string name="remote_unavailable">Remote backend isn\'t configured – records save locally only.</string>
+    <string name="error_load_remote">Couldn\'t load remote records.</string>
+    <string name="error_delete">Couldn\'t delete the record.</string>
+    <string name="date_today">Today</string>
+    <string name="date_yesterday">Yesterday</string>
+    <string name="cd_delete">Delete</string>
+
+    <!-- Add activity screen -->
+    <string name="add_title">New activity</string>
+    <string name="cd_back">Back</string>
+    <string name="field_name_label">Activity name</string>
+    <string name="field_name_hint">Morning run</string>
+    <string name="field_location_label">Location</string>
+    <string name="field_location_hint">Stromovka park</string>
+    <string name="field_date_label">Date</string>
+    <string name="field_duration_label">Duration</string>
+    <string name="field_hours_label">Hours</string>
+    <string name="field_minutes_label">Minutes</string>
+    <string name="hint_hours" translatable="false">0–23</string>
+    <string name="hint_minutes" translatable="false">0–59</string>
+    <string name="field_storage_label">Save to</string>
+    <string name="storage_remote_requires">Remote requires a Firebase configuration.</string>
+    <string name="action_save">Save activity</string>
+    <string name="dialog_ok">OK</string>
+    <string name="dialog_cancel">Cancel</string>
+    <string name="error_field_required">This field is required</string>
+    <string name="error_duration_positive">Enter a duration greater than zero</string>
+    <string name="error_save">Couldn\'t save the activity. Please try again.</string>
 </resources>

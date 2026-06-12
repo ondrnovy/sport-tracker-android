@@ -1,6 +1,7 @@
 package com.ondrnovy.sporttracker.feature.list
 
 import androidx.lifecycle.viewModelScope
+import com.ondrnovy.sporttracker.R
 import com.ondrnovy.sporttracker.core.mvi.MviViewModel
 import com.ondrnovy.sporttracker.domain.model.StorageFilter
 import com.ondrnovy.sporttracker.domain.usecase.DeleteActivityUseCase
@@ -35,7 +36,7 @@ class ActivityListViewModel @Inject constructor(
             }
             .catch {
                 setState { copy(isLoading = false, activities = emptyList()) }
-                sendEffect(ActivityListEffect.ShowMessage("Couldn't load remote records."))
+                sendEffect(ActivityListEffect.ShowMessage(R.string.error_load_remote))
             }
             .launchIn(viewModelScope)
     }
@@ -49,7 +50,7 @@ class ActivityListViewModel @Inject constructor(
 
             is ActivityListEvent.DeleteRequested -> {
                 deleteActivity(event.activity).onFailure {
-                    sendEffect(ActivityListEffect.ShowMessage("Couldn't delete the record."))
+                    sendEffect(ActivityListEffect.ShowMessage(R.string.error_delete))
                 }
             }
         }

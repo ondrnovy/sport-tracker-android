@@ -33,12 +33,8 @@ fun Long.toActivityLocalDate(): LocalDate =
 /** Localised date, e.g. "11 Jun 2026" – used in the date field. */
 fun Long.formatAsDate(): String = toActivityLocalDate().format(dateFormatter)
 
-/** Section label for grouping: "Today", "Yesterday" or a localised date. */
-fun LocalDate.asDateHeaderLabel(): String = when (this) {
-    LocalDate.now() -> "Today"
-    LocalDate.now().minusDays(1) -> "Yesterday"
-    else -> format(dateFormatter)
-}
+/** Localised medium date – used as a fallback section header for older days. */
+fun LocalDate.formatMedium(): String = format(dateFormatter)
 
 /** UTC-midnight millis of the current local day – the default for a new activity. */
 fun todayUtcMillis(): Long =

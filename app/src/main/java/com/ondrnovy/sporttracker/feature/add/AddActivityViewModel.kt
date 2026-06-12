@@ -1,5 +1,6 @@
 package com.ondrnovy.sporttracker.feature.add
 
+import com.ondrnovy.sporttracker.R
 import com.ondrnovy.sporttracker.core.mvi.MviViewModel
 import com.ondrnovy.sporttracker.domain.model.Activity
 import com.ondrnovy.sporttracker.domain.usecase.AddActivityUseCase
@@ -68,7 +69,7 @@ class AddActivityViewModel @Inject constructor(
             .onSuccess { sendEffect(AddActivityEffect.Saved(state.storageType)) }
             .onFailure {
                 setState { copy(isSaving = false) }
-                sendEffect(AddActivityEffect.ShowMessage(it.userMessage()))
+                sendEffect(AddActivityEffect.ShowMessage(R.string.error_save))
             }
     }
 }
@@ -90,6 +91,3 @@ internal fun boundDurationField(input: String, max: Int): String {
     val value = digits.toLongOrNull() ?: return ""
     return value.coerceIn(0, max.toLong()).toString()
 }
-
-private fun Throwable.userMessage(): String =
-    message ?: "Couldn't save the activity. Please try again."

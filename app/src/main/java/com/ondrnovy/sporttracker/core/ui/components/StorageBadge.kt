@@ -16,15 +16,19 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.ondrnovy.sporttracker.R
 import com.ondrnovy.sporttracker.core.ui.theme.storagePalette
 import com.ondrnovy.sporttracker.domain.model.StorageType
 
-val StorageType.label: String
-    get() = when (this) {
-        StorageType.LOCAL -> "Local"
-        StorageType.REMOTE -> "Remote"
-    }
+@Composable
+fun StorageType.label(): String = stringResource(
+    when (this) {
+        StorageType.LOCAL -> R.string.storage_local
+        StorageType.REMOTE -> R.string.storage_remote
+    },
+)
 
 val StorageType.icon: ImageVector
     get() = when (this) {
@@ -56,7 +60,7 @@ fun StorageBadge(
                 modifier = Modifier.size(16.dp),
             )
             Text(
-                text = storageType.label,
+                text = storageType.label(),
                 style = MaterialTheme.typography.labelMedium,
             )
         }
