@@ -3,16 +3,16 @@ package com.ondrnovy.sporttracker.feature.list
 import androidx.lifecycle.viewModelScope
 import com.ondrnovy.sporttracker.R
 import com.ondrnovy.sporttracker.core.mvi.MviViewModel
-import com.ondrnovy.sporttracker.domain.model.StorageFilter
 import com.ondrnovy.sporttracker.domain.usecase.DeleteActivityUseCase
 import com.ondrnovy.sporttracker.domain.usecase.IsRemoteAvailableUseCase
 import com.ondrnovy.sporttracker.domain.usecase.ObserveActivitiesUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import javax.inject.Inject
 
@@ -26,10 +26,12 @@ class ActivityListViewModel @Inject constructor(
     ActivityListState(isRemoteAvailable = isRemoteAvailable()),
 ) {
 
-    private val filter = MutableStateFlow(StorageFilter.ALL)
-
     init {
-        filter
+        // The data subscription is derived from the single source of truth (state.filter),
+        // so there is no separate filter holder to keep in sync.
+        state
+            .map { it.filter }
+            .distinctUntilChanged()
             .flatMapLatest { selected -> observeActivities(selected) }
             .onEach { items ->
                 setState { copy(isLoading = false, activities = items) }
@@ -43,10 +45,8 @@ class ActivityListViewModel @Inject constructor(
 
     override suspend fun handleEvent(event: ActivityListEvent) {
         when (event) {
-            is ActivityListEvent.FilterSelected -> {
+            is ActivityListEvent.FilterSelected ->
                 setState { copy(filter = event.filter) }
-                filter.value = event.filter
-            }
 
             is ActivityListEvent.DeleteRequested -> {
                 deleteActivity(event.activity).onFailure {

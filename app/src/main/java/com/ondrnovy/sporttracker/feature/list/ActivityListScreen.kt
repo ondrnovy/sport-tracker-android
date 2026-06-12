@@ -202,6 +202,8 @@ private fun ActivityList(
             .entries
             .sortedByDescending { it.key }
     }
+    // Resolved once per composition rather than per header, and stable for "Today"/"Yesterday".
+    val today = remember { LocalDate.now() }
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 96.dp),
@@ -209,7 +211,7 @@ private fun ActivityList(
     ) {
         groups.forEach { (date, dayItems) ->
             stickyHeader(key = "header-$date") {
-                DateHeader(date = date)
+                DateHeader(date = date, today = today)
             }
             items(items = dayItems, key = { it.id }) { activity ->
                 ActivityCard(
@@ -222,10 +224,10 @@ private fun ActivityList(
 }
 
 @Composable
-private fun DateHeader(date: LocalDate) {
+private fun DateHeader(date: LocalDate, today: LocalDate) {
     val label = when (date) {
-        LocalDate.now() -> stringResource(R.string.date_today)
-        LocalDate.now().minusDays(1) -> stringResource(R.string.date_yesterday)
+        today -> stringResource(R.string.date_today)
+        today.minusDays(1) -> stringResource(R.string.date_yesterday)
         else -> date.formatMedium()
     }
     Text(

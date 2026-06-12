@@ -26,6 +26,8 @@ object DatabaseModule {
             // The local store is a cache of user-entered records, not a source of truth that
             // must survive schema changes, so we recreate it on any incompatible schema
             // rather than maintaining migrations across the app's pre-release iterations.
+            // TODO: before a public release, replace this with real Room migrations so local
+            //  data survives upgrades.
             .fallbackToDestructiveMigration()
             .build()
 
