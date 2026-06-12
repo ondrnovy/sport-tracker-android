@@ -24,7 +24,7 @@ Jetpack Compose, Clean Architecture and an MVI presentation layer.
 Extras on top of the brief: a date picker with the list grouped into sticky
 `Today / Yesterday / date` sections, swipe-to-delete, real-time cloud sync (Firestore
 snapshot listeners), input validation, empty/loading states, Material 3 with dynamic
-colour and dark mode, a Room migration, and unit tests for the domain and data layers.
+colour and dark mode, and unit tests for the domain and data layers.
 
 ## Navigation flow — and why
 
