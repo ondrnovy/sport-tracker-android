@@ -112,7 +112,7 @@ fun AddActivityScreen(
                 value = state.name,
                 onValueChange = { onEvent(AddActivityEvent.NameChanged(it)) },
                 label = { Text("Activity name") },
-                placeholder = { Text("Morning run") },
+                placeholder = { FieldPlaceholder("Morning run") },
                 singleLine = true,
                 isError = state.errors.name != null,
                 supportingText = state.errors.name?.let { { Text(it.asText()) } },
@@ -124,7 +124,7 @@ fun AddActivityScreen(
                 value = state.place,
                 onValueChange = { onEvent(AddActivityEvent.PlaceChanged(it)) },
                 label = { Text("Location") },
-                placeholder = { Text("Stromovka park") },
+                placeholder = { FieldPlaceholder("Stromovka park") },
                 singleLine = true,
                 isError = state.errors.place != null,
                 supportingText = state.errors.place?.let { { Text(it.asText()) } },
@@ -170,6 +170,15 @@ fun AddActivityScreen(
             }
         }
     }
+}
+
+/** Faint hint text shared by every form field, so placeholders read clearly as hints. */
+@Composable
+private fun FieldPlaceholder(text: String) {
+    Text(
+        text = text,
+        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f),
+    )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -241,12 +250,7 @@ private fun DurationField(
                 value = hours,
                 onValueChange = onHoursChange,
                 label = { Text("Hours") },
-                placeholder = {
-                    Text(
-                        text = "0–23",
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                    )
-                },
+                placeholder = { FieldPlaceholder("0–23") },
                 singleLine = true,
                 isError = error != null,
                 keyboardOptions = KeyboardOptions(
@@ -259,12 +263,7 @@ private fun DurationField(
                 value = minutes,
                 onValueChange = onMinutesChange,
                 label = { Text("Minutes") },
-                placeholder = {
-                    Text(
-                        text = "0–59",
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                    )
-                },
+                placeholder = { FieldPlaceholder("0–59") },
                 singleLine = true,
                 isError = error != null,
                 keyboardOptions = KeyboardOptions(
